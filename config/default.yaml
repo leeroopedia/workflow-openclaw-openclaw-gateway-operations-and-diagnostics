@@ -1,0 +1,44 @@
+# Default configuration for Gateway Operations and Diagnostics toolkit.
+#
+# These settings control the default behavior of health checks,
+# log inspection, diagnostics, and update operations.
+
+# Gateway connection settings
+gateway:
+  host: "127.0.0.1"
+  port: 18789
+  # token: null  # Set via OPENCLAW_GATEWAY_TOKEN env var
+
+# Health check settings
+health:
+  timeout_ms: 10000
+  probe_channels: true
+  verbose: false
+
+# Log inspection settings
+logs:
+  tail_lines: 200
+  max_bytes: 250000
+  follow_interval_ms: 1000
+  min_level: "trace"
+  # log_dir: "/tmp/openclaw"  # Auto-detected per platform
+
+# Doctor diagnostics settings
+doctor:
+  auto_fix: false
+  verbose: false
+  # config_path: "~/.openclaw/openclaw.json"  # Auto-detected
+
+# Update settings
+update:
+  channel: "stable"  # stable, beta, dev
+  restart_after: false
+  skip_confirmation: false
+
+# Restart settings
+restart:
+  # Platform-specific init system is auto-detected:
+  #   macOS: launchd (LaunchAgent)
+  #   Linux: systemd (user service)
+  #   Windows: schtasks (Scheduled Task)
+  verify_after: true
